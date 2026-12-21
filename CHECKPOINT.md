@@ -1,0 +1,9 @@
+# Prypiat · working checkpoint
+
+From the repository root run `npm ci`, `npm run build`, then `npm run preview`. Open the server address and click to walk. Use H for locations and controls, 1–3 for the reference views, P for photo mode, T to refine. Open `build/Prypiat/Prypiat.blend` in Blender 5.3 with the original directory tree intact.
+
+The linked forest, sign, park, Palace, apartment, pool, river, streets and station exteriors share one projected map and one wheel. A and B have estimated locations. C’s room identity is recorded as “Unconfirmed. A recessed upper bay within the park wing of r9198635.” Most buildings are closed shells. The register records 582 candidates and 111 additional views, including comparisons and exclusions.
+
+Blender reopened revision `81628033a1b8` with 316,502 placements, 66 linked files, 56 textures and 9,843 collision proxies. All paths resolved. The 90 Hz controller passed 42 starts and 16 round trips totalling 14.98 km. The geometry and surface hashes match. The landscape bake is running. Check its final exit and all 468 tiles before using this build for comparisons. The earlier road, sign and room studies remain in `proof/road-study`, with a copy of their assets in `build/before-pass7`.
+
+To resume after interruption, use Python 3.13 with `python -m pip install -r requirements.txt`. Run `python tools/bake.py --all --device OPTIX` on the T4, then `npm run validate`, `npm run walk` and `npm run build`. Use `npm run assets` before baking if the authored geometry changes. With Chrome installed run `npm run capture -- A B C --masters --linear --out proof/final/masters` and `python tools/compare.py proof/inputs proof/final/masters --out proof/final/comparison`. Recheck A’s tire cuts and upper branches, B’s vegetation and flake distribution, and C’s window, ceiling and radiator. Final motion, transport, independent critique and clean-checkout results are pending.
